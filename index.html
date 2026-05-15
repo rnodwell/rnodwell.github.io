@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Toasted Wedge – Gloriously Good Cheese on Toast</title>
+<meta name="description" content="Artisan cheese on toast at farmers markets, fetes and festivals. Proper melted cheese on thick-cut bread with creative toppings.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF3E0;
+    --warm-brown: #5C3D1E;
+    --amber: #D4860B;
+    --amber-light: #F5C842;
+    --dark: #2E1A0E;
+    --muted: #8B6B45;
+    --chalk: #F0EBD8;
+    --chalkboard: #2C3A2E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--chalkboard);
+    color: var(--chalk);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.015) 2px, rgba(255,255,255,0.015) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255,255,255,0.01) 3px, rgba(255,255,255,0.01) 6px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1.5px solid rgba(245,200,66,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--amber-light);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(240,235,216,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber-light); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 1rem 3rem;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1.5px solid rgba(245,200,66,0.5);
+    border-radius: 100px;
+    padding: 0.35rem 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--chalk);
+    margin-bottom: 0.3rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber-light);
+  }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: rgba(240,235,216,0.6);
+    margin-bottom: 2rem;
+    letter-spacing: 0.03em;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(240,235,216,0.75);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--amber-light); transform: translateY(-2px); }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+    opacity: 0.3;
+  }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--amber-light); }
+  .divider span { font-size: 1.2rem; }
+
+  /* SECTIONS */
+  .section-label {
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    text-align: center;
+    color: var(--chalk);
+    margin-bottom: 0.5rem;
+  }
+  .section-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(240,235,216,0.5);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* MENU */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .menu-item {
+    background: rgba(255,255,255,0.04);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .menu-item:hover { background: rgba(255,255,255,0.08); }
+  .menu-item-emoji { font-size: 1.8rem; margin-bottom: 0.7rem; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--chalk);
+    margin-bottom: 0.35rem;
+  }
+  .menu-item-desc {
+    font-size: 0.82rem;
+    color: rgba(240,235,216,0.55);
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+    font-weight: 300;
+  }
+  .menu-item-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--amber-light);
+  }
+  .menu-item-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(212,134,11,0.2);
+    color: var(--amber-light);
+    border: 1px solid rgba(212,134,11,0.4);
+    border-radius: 3px;
+    padding: 0.2rem 0.5rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* EVENTS */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .event-card {
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 6px;
+    padding: 1.25rem;
+    text-align: center;
+    background: rgba(255,255,255,0.03);
+    transition: background 0.2s;
+  }
+  .event-card:hover { background: rgba(255,255,255,0.06); }
+  .event-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--chalk);
+    margin-bottom: 0.3rem;
+  }
+  .event-detail {
+    font-size: 0.8rem;
+    color: rgba(240,235,216,0.5);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ABOUT */
+  .about-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+  @media (max-width: 580px) {
+    .about-block { grid-template-columns: 1fr; }
+    .nav-links { gap: 1rem; }
+  }
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(240,235,216,0.75);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-visual {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .about-visual-big { font-size: 4rem; margin-bottom: 0.5rem; }
+  .about-visual-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(240,235,216,0.5);
+  }
+
+  /* CONTACT */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .contact-chip {
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 100px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.85rem;
+    color: rgba(240,235,216,0.8);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-chip:hover { border-color: var(--amber-light); color: var(--amber-light); }
+  .contact-chip span { font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(245,200,66,0.15);
+    margin-top: 4rem;
+  }
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(240,235,216,0.35);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a class="nav-logo" href="#">🧀 The Toasted Wedge</a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#find-us">Find Us</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Artisan · Handmade · Proper Cheese</div>
+    <h1>The <em>Toasted</em><br>Wedge</h1>
+    <p class="hero-sub">Gloriously good cheese on toast</p>
+    <p class="hero-desc">
+      Thick-cut bread, proper melted cheese, and the kind of toppings your nan never thought of.
+      Made fresh at local farmers markets, fetes, and festivals across the area.
+    </p>
+    <a class="hero-cta" href="#find-us">Find Us Near You</a>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- MENU -->
+  <section id="menu">
+    <p class="section-label">What's on</p>
+    <h2 class="section-title">The Menu</h2>
+    <p class="section-note">All served on thick-cut sourdough or bloomer. Gluten-free available on request.</p>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-emoji">🧀</div>
+        <div class="menu-item-name">The Classic</div>
+        <div class="menu-item-desc">Mature cheddar, hand-grated and properly melted. Simple. Perfect. Unapologetic.</div>
+        <div class="menu-item-price">£4.50</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-emoji">🌶️</div>
+        <div class="menu-item-name">The Firestarter <span class="menu-item-badge">Hot</span></div>
+        <div class="menu-item-desc">Extra mature cheddar with chilli jam and pickled jalapeños. Not for the faint-hearted.</div>
+        <div class="menu-item-price">£5.50</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-emoji">🍄</div>
+        <div class="menu-item-name">The Forager</div>
+        <div class="menu-item-desc">Gruyère with sautéed wild mushrooms, thyme and a crack of black pepper.</div>
+        <div class="menu-item-price">£6.00</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-emoji">🍯</div>
+        <div class="menu-item-name">Brie &amp; Honey <span class="menu-item-badge">Fan fave</span></div>
+        <div class="menu-item-desc">Creamy brie, local honey, crushed walnuts, and a sprig of fresh rosemary.</div>
+        <div class="menu-item-price">£6.00</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-emoji">🧅</div>
+        <div class="menu-item-name">The Ploughman</div>
+        <div class="menu-item-desc">Farmhouse cheddar, caramelised onion chutney, and a smear of wholegrain mustard.</div>
+        <div class="menu-item-price">£5.50</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-emoji">🫙</div>
+        <div class="menu-item-name">Build Your Own</div>
+        <div class="menu-item-desc">Choose your cheese, your bread, and up to two toppings from our daily selection.</div>
+        <div class="menu-item-price">from £5.00</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- WHERE TO FIND US -->
+  <section id="find-us">
+    <p class="section-label">Come say hello</p>
+    <h2 class="section-title">Where to Find Us</h2>
+    <p class="section-note">We roam. Follow us on Instagram for the latest dates and locations.</p>
+
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-icon">🏡</div>
+        <div class="event-name">Farmers Markets</div>
+        <div class="event-detail">Regular appearances at local weekly markets. Hot, fresh, and ready by 9am.</div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🎪</div>
+        <div class="event-name">Village Fetes</div>
+        <div class="event-detail">A fixture at summer fetes across the county. Look for the wooden stall and the melted cheese smell.</div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🎶</div>
+        <div class="event-name">Food Festivals</div>
+        <div class="event-detail">Popping up at food &amp; drink festivals throughout the year. Cheese on toast needs no introduction.</div>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">📅</div>
+        <div class="event-name">Private Events</div>
+        <div class="event-detail">Hire us for your event — birthdays, corporate dos, weddings. We bring the grill, you bring the guests.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">The story</p>
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about-block">
+      <div class="about-text">
+        <p>The Toasted Wedge started as a retirement project — a reason to get up early on a Saturday, meet lovely people, and do something genuinely delicious.</p>
+        <p>We believe cheese on toast deserves a bit more credit. Done properly — real cheese, good bread, interesting toppings — it's one of Britain's finest comfort foods.</p>
+        <p>Everything is made fresh at the stall. We source our cheese from British farms and our bread from local bakers. No shortcuts, no freezer packs. Just proper toasted goodness.</p>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-big">🧀🍞🔥</div>
+        <div class="about-visual-text">"Life's too short for bad cheese on toast."</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get in touch</p>
+    <h2 class="section-title">Say Hello</h2>
+    <p class="section-note">For bookings, enquiries, or just to chat about cheese.</p>
+
+    <div class="contact-row">
+      <a class="contact-chip" href="mailto:hello@thetoastedwedge.co.uk"><span>📧</span> hello@thetoastedwedge.co.uk</a>
+      <a class="contact-chip" href="tel:07700000000"><span>📱</span> 07700 000 000</a>
+      <a class="contact-chip" href="https://instagram.com/thetoastedwedge" target="_blank"><span>📸</span> @thetoastedwedge</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 The Toasted Wedge &nbsp;·&nbsp; Made with love and a lot of cheddar 🧀</p>
+  </footer>
+
+</div>
+</body>
+</html>
